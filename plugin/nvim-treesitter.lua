@@ -37,6 +37,8 @@ local blocklist = {
   'md',
   'lsp_markdown',
   'snacks_win_help',
+  'codeowners',
+  'jsonl',
 }
 
 local function persist_blocklist(entry)
