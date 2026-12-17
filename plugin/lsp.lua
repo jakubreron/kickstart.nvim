@@ -11,7 +11,6 @@ vim.lsp.config('markdown_oxide', { filetypes = { 'markdown', 'vimwiki' } })
 require('mason-tool-installer').setup {
   ensure_installed = {
     'lua-language-server',
-    'typescript-language-server',
     'emmet-language-server',
     'bash-language-server',
     'tailwindcss-language-server',
@@ -31,4 +30,6 @@ require('mason-tool-installer').setup {
     'prettierd',
   },
 }
-require('mason-lspconfig').setup {}
+-- TypeScript 7 has no tsserver.js, so ts_ls cannot use it; tsc serves LSP itself (`tsc --lsp --stdio`)
+require('mason-lspconfig').setup { automatic_enable = { exclude = { 'ts_ls' } } }
+vim.lsp.enable 'tsc'
