@@ -3,6 +3,7 @@ vim.pack.add { 'https://github.com/coder/claudecode.nvim' }
 require('claudecode').setup {
   ---@diagnostic disable-next-line: missing-fields
   diff_opts = { layout = 'unified' },
+  terminal = { split_width_percentage = 0.5 }, -- the default is 0.30
 }
 
 vim.keymap.set('n', '<leader>ac', '<cmd>ClaudeCode<cr>', { desc = 'Toggle Claude' })
