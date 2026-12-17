@@ -7,6 +7,11 @@ require('snacks').setup {
       frecency = true,
       history_bonus = true,
     },
+    sources = {
+      -- the default dev folders are ~/dev and ~/projects, so only projects with recent files showed up
+      -- the folders come from profile.paths, and work/link/<project> is 4 levels below PROJECTS_DIR
+      projects = { dev = { vim.env.PROJECTS_DIR, vim.env.DOTFILES_DIR }, max_depth = 4 },
+    },
     win = {
       input = {
         keys = {
