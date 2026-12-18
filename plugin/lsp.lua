@@ -35,3 +35,18 @@ require('mason-tool-installer').setup {
 -- TypeScript 7 has no tsserver.js, so ts_ls cannot use it; tsc serves LSP itself (`tsc --lsp --stdio`)
 require('mason-lspconfig').setup { automatic_enable = { exclude = { 'ts_ls' } } }
 vim.lsp.enable 'tsc'
+
+-- LSP progress as native progress messages (from :help LspProgress), replaces fidget.nvim
+vim.api.nvim_create_autocmd('LspProgress', {
+  callback = function(ev)
+    local value = ev.data.params.value
+    vim.api.nvim_echo({ { value.message or 'done' } }, false, {
+      id = 'lsp.' .. ev.data.params.token,
+      kind = 'progress',
+      source = 'vim.lsp',
+      title = value.title,
+      status = value.kind ~= 'end' and 'running' or 'success',
+      percent = value.percentage,
+    })
+  end,
+})

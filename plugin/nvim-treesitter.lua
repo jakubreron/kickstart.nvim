@@ -3,7 +3,6 @@ vim.pack.add {
 }
 
 local blocklist = {
-  'fidget',
   'vimwiki',
   'blink-cmp-menu',
   'blink-cmp-documentation',
