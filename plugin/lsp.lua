@@ -7,6 +7,8 @@ vim.pack.add {
 
 require('mason').setup {}
 vim.lsp.config('markdown_oxide', { filetypes = { 'markdown', 'vimwiki' } })
+-- The Tailwind server knows @theme, @apply and @custom-variant; cssls only knows plain CSS and flags them.
+vim.lsp.config('cssls', { settings = { css = { lint = { unknownAtRules = 'ignore' } } } })
 
 require('mason-tool-installer').setup {
   ensure_installed = {
