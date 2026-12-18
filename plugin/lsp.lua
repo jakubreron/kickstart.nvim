@@ -7,6 +7,18 @@ vim.pack.add {
 
 require('mason').setup {}
 vim.lsp.config('markdown_oxide', { filetypes = { 'markdown', 'vimwiki' } })
+
+-- Types for the vim.* API, only in the nvim config folder; replaces lazydev.nvim
+vim.lsp.config('lua_ls', {
+  on_init = function(client)
+    if not vim.startswith(client.root_dir or '', vim.fn.stdpath 'config') then return end
+    client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua or {}, {
+      runtime = { version = 'LuaJIT' },
+      workspace = { checkThirdParty = false, library = { vim.env.VIMRUNTIME } },
+    })
+  end,
+  settings = { Lua = {} },
+})
 -- The Tailwind server knows @theme, @apply and @custom-variant; cssls only knows plain CSS and flags them.
 vim.lsp.config('cssls', { settings = { css = { lint = { unknownAtRules = 'ignore' } } } })
 
