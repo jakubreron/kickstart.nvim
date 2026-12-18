@@ -15,8 +15,8 @@ vim.o.mouse = 'a'
 vim.o.complete = ''
 vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
-vim.opt.breakindent = true
-vim.opt.showbreak = '↳ '
+vim.o.breakindent = true
+vim.o.showbreak = '↳ '
 
 vim.o.undofile = true
 vim.o.ignorecase = true
@@ -33,8 +33,8 @@ vim.o.swapfile = false
 vim.o.writebackup = false
 vim.o.confirm = true
 
-vim.opt.spelllang:append 'cjk'
-vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+vim.o.spelllang = { 'en', 'cjk' }
+vim.o.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 vim.cmd [[
   iabbrev PP PERF:<ESC>gcc^f:a
