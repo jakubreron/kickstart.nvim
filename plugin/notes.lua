@@ -86,10 +86,9 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-  desc = 'in the notes, link targets are concealed (shown on the cursor line) and headings fold, open by default',
+  desc = 'conceal link targets (shown on the cursor line) and fold headings, open by default',
   pattern = 'markdown',
-  callback = function(event)
-    if not vim.startswith(vim.api.nvim_buf_get_name(event.buf), notes .. '/') then return end
+  callback = function()
     vim.wo.conceallevel = 2
     vim.wo.foldmethod = 'expr'
     vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
