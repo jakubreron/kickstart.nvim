@@ -2,7 +2,7 @@ vim.pack.add { 'https://github.com/folke/snacks.nvim' }
 
 -- the folders bookmarked in the shell (zsh bookmarks/dirs, with $VARIABLES) are projects too
 local bookmarks = {}
-local bookmarks_file = vim.fs.joinpath(vim.env.ZDOTDIR or vim.fn.expand '~/.config/zsh', 'bookmarks', 'dirs')
+local bookmarks_file = (vim.env.ZDOTDIR or '') .. '/bookmarks/dirs'
 for _, line in ipairs(vim.fn.filereadable(bookmarks_file) == 1 and vim.fn.readfile(bookmarks_file) or {}) do
   local path = line:match '^%u%l+%s+(%S+)'
   if path and vim.fn.isdirectory(vim.fn.expand(path)) == 1 then bookmarks[#bookmarks + 1] = vim.fn.expand(path) end
