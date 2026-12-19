@@ -3,18 +3,22 @@ local wiki = vim.env.VIMWIKI_DIR
 
 local function open(path) vim.cmd.edit(vim.fn.fnameescape(vim.fs.joinpath(wiki, path))) end
 
--- offset in days from today; noon keeps daylight-saving shifts from changing the date
+-- Opens the diary entry `offset` days from the entry in the current buffer, or from today in any other buffer.
+-- Noon keeps daylight-saving shifts from changing the date.
 local function open_diary(offset)
-  local today = os.date '*t'
-  open('diary/' .. os.date('%Y-%m-%d', os.time { year = today.year, month = today.month, day = today.day + offset, hour = 12 }) .. '.md')
+  local y, m, d = vim.fs.basename(vim.api.nvim_buf_get_name(0)):match '^(%d%d%d%d)-(%d%d)-(%d%d)%.md$'
+  local base = y and { year = tonumber(y), month = tonumber(m), day = tonumber(d) } or os.date '*t'
+  local day = os.date('%Y-%m-%d', os.time { year = base.year, month = base.month, day = base.day + offset, hour = 12 })
+  open('diary/' .. day .. '.md')
 end
 
 vim.keymap.set('n', '<leader>ww', function() open 'index.md' end, { desc = '[w]iki index' })
-vim.keymap.set('n', '<leader>wd', function() open_diary(0) end, { desc = '[w]iki [d]iary today' })
-vim.keymap.set('n', '<leader>wy', function() open_diary(-1) end, { desc = '[w]iki diary [y]esterday' })
+vim.keymap.set('n', '<leader>wc', function() open('diary/' .. os.date '%Y-%m-%d' .. '.md') end, { desc = '[w]iki diary [c]urrent day' })
 vim.keymap.set('n', '<leader>wn', function() open_diary(1) end, { desc = '[w]iki diary [n]ext day' })
-vim.keymap.set('n', '<leader>wf', function() require('snacks').picker.files { cwd = wiki } end, { desc = '[w]iki [f]ind file' })
-vim.keymap.set('n', '<leader>wg', function() require('snacks').picker.grep { cwd = wiki } end, { desc = '[w]iki [g]rep' })
+vim.keymap.set('n', '<leader>wp', function() open_diary(-1) end, { desc = '[w]iki diary [p]revious day' })
+vim.keymap.set('n', '<leader>wl', function() require('snacks').picker.files { cwd = vim.fs.joinpath(wiki, 'diary'), matcher = { sort_empty = true }, sort = { fields = { 'score:desc', 'file:desc' } } } end, { desc = '[w]iki diary [l]ist, newest first' })
+vim.keymap.set('n', '<leader>wf', function() require('snacks').picker.files { cwd = wiki } end, { desc = '[w]iki [f]ile' })
+vim.keymap.set('n', '<leader>wt', function() require('snacks').picker.grep { cwd = wiki } end, { desc = '[w]iki [t]ext' })
 
 vim.api.nvim_create_autocmd('BufNewFile', {
   desc = 'template for a new diary entry',
