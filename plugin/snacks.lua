@@ -1,5 +1,13 @@
 vim.pack.add { 'https://github.com/folke/snacks.nvim' }
 
+-- the folders bookmarked in the shell (zsh bookmarks/dirs, with $VARIABLES) are projects too
+local bookmarks = {}
+local bookmarks_file = vim.fs.joinpath(vim.env.ZDOTDIR or vim.fn.expand '~/.config/zsh', 'bookmarks', 'dirs')
+for _, line in ipairs(vim.fn.filereadable(bookmarks_file) == 1 and vim.fn.readfile(bookmarks_file) or {}) do
+  local path = line:match '^%u%l+%s+(%S+)'
+  if path and vim.fn.isdirectory(vim.fn.expand(path)) == 1 then bookmarks[#bookmarks + 1] = vim.fn.expand(path) end
+end
+
 require('snacks').setup {
   picker = {
     hidden = true,
@@ -10,7 +18,7 @@ require('snacks').setup {
     sources = {
       -- the default dev folders are ~/dev and ~/projects, so only projects with recent files showed up
       -- the folders come from profile.paths, and work/link/<project> is 4 levels below PROJECTS_DIR
-      projects = { dev = { vim.env.PROJECTS_DIR, vim.env.DOTFILES_DIR }, max_depth = 4 },
+      projects = { dev = { vim.env.PROJECTS_DIR, vim.env.DOTFILES_DIR }, max_depth = 4, projects = bookmarks },
     },
     win = {
       input = {
