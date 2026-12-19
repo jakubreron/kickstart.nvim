@@ -9,6 +9,7 @@ local function open_diary(offset)
   open('diary/' .. os.date('%Y-%m-%d', os.time { year = today.year, month = today.month, day = today.day + offset, hour = 12 }) .. '.md')
 end
 
+vim.api.nvim_create_user_command('NotesIndex', function() open 'index.md' end, { desc = 'open the notes index' })
 vim.keymap.set('n', '<leader>ww', function() open 'index.md' end, { desc = 'notes: index' })
 vim.keymap.set('n', '<leader>wc', function() open_diary(0) end, { desc = 'notes: diary [c]urrent day' })
 vim.keymap.set('n', '<leader>wn', function() open_diary(1) end, { desc = 'notes: diary [n]ext day' })
