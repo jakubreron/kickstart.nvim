@@ -84,3 +84,15 @@ vim.api.nvim_create_autocmd('FileType', {
   pattern = 'markdown',
   callback = function(event) vim.keymap.set('n', '<C-Space>', toggle_checkbox, { buffer = event.buf, desc = 'toggle checkbox' }) end,
 })
+
+vim.api.nvim_create_autocmd('FileType', {
+  desc = 'in the notes, link targets are concealed (shown on the cursor line) and headings fold, open by default',
+  pattern = 'markdown',
+  callback = function(event)
+    if not vim.startswith(vim.api.nvim_buf_get_name(event.buf), notes .. '/') then return end
+    vim.wo.conceallevel = 2
+    vim.wo.foldmethod = 'expr'
+    vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+    vim.wo.foldlevel = 99
+  end,
+})
