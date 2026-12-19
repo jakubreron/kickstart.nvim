@@ -17,6 +17,31 @@ vim.keymap.set('n', '<leader>wl', function() require('snacks').picker.files { cw
 vim.keymap.set('n', '<leader>wf', function() require('snacks').picker.files { cwd = notes } end, { desc = 'notes: [f]ile' })
 vim.keymap.set('n', '<leader>wt', function() require('snacks').picker.grep { cwd = notes } end, { desc = 'notes: [t]ext' })
 
+-- diary/diary.md lists every day by year and month, newest first; the ctx commands read the weeks from it
+local function diary_index_lines()
+  local days = {}
+  for name in vim.fs.dir(vim.fs.joinpath(notes, 'diary')) do
+    local y, m, d = name:match '^(%d%d%d%d)-(%d%d)-(%d%d)%.md$'
+    if y then days[#days + 1] = { date = name:sub(1, 10), y = y, m = m, d = d } end
+  end
+  table.sort(days, function(a, b) return a.date > b.date end)
+
+  local lines, year, month = { '# Diary' }, nil, nil
+  for _, day in ipairs(days) do
+    if day.y ~= year then
+      year, month = day.y, nil
+      vim.list_extend(lines, { '', '## ' .. year })
+    end
+    if day.m ~= month then
+      month = day.m
+      vim.list_extend(lines, { '', '### ' .. os.date('%B', os.time { year = day.y, month = day.m, day = 1 }), '' })
+    end
+    local week = tonumber(os.date('%V', os.time { year = day.y, month = day.m, day = day.d, hour = 12 }))
+    lines[#lines + 1] = ('* [%s, Week %d](%s)'):format(day.date, week, day.date)
+  end
+  return lines
+end
+
 vim.api.nvim_create_autocmd('BufNewFile', {
   desc = 'template for a new diary entry',
   pattern = vim.fs.joinpath(notes, 'diary', '*.md'),
@@ -33,6 +58,13 @@ vim.api.nvim_create_autocmd('BufNewFile', {
       '### HTMA',
       '',
       '* [ ] ',
+    })
+
+    -- the new day is on disk once it is saved: list it in the diary index
+    vim.api.nvim_create_autocmd('BufWritePost', {
+      buffer = event.buf,
+      once = true,
+      callback = function() vim.fn.writefile(diary_index_lines(), vim.fs.joinpath(notes, 'diary', 'diary.md')) end,
     })
   end,
 })
