@@ -20,7 +20,13 @@ require('snacks').setup {
       files = { hidden = true },
       -- the default dev folders are ~/dev and ~/projects, so only projects with recent files showed up
       -- the folders come from profile.paths, and work/link/<project> is 4 levels below PROJECTS_DIR
-      projects = { dev = { vim.env.PROJECTS_DIR, vim.env.DOTFILES_DIR }, max_depth = 4, projects = bookmarks },
+      projects = {
+        dev = { vim.env.PROJECTS_DIR, vim.env.DOTFILES_DIR },
+        max_depth = 4,
+        projects = bookmarks,
+        -- the projects picker binds <c-w> to tcd, which hides the "delete word" of the input
+        win = { input = { keys = { ['<c-w>'] = { '<c-s-w>', mode = { 'i' }, expr = true, desc = 'delete word' } } } },
+      },
     },
     win = {
       input = {
