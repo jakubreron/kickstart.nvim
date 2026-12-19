@@ -1,7 +1,7 @@
 vim.pack.add { 'https://github.com/toppair/peek.nvim' }
 
 require('peek').setup {
-  filetype = { 'markdown', 'vimwiki' },
+  filetype = { 'markdown' },
   app = 'browser',
 }
 

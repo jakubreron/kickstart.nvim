@@ -6,7 +6,6 @@ vim.pack.add {
 }
 
 require('mason').setup {}
-vim.lsp.config('markdown_oxide', { filetypes = { 'markdown', 'vimwiki' } })
 
 -- Types for the vim.* API, only in the nvim config folder; replaces lazydev.nvim
 vim.lsp.config('lua_ls', {

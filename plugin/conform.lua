@@ -24,7 +24,6 @@ require('conform').setup {
     json = { 'prettierd' },
 
     markdown = { 'markdownlint' },
-    vimwiki = { 'markdownlint' },
   },
 }
 
