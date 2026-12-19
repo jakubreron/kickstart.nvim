@@ -1,8 +1,9 @@
--- link targets are concealed (shown on the cursor line) and headings fold, open by default
+-- link targets are concealed (shown on the cursor line), headings fold (open by default) and spelling is checked
 vim.wo.conceallevel = 2
 vim.wo.foldmethod = 'expr'
 vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 vim.wo.foldlevel = 99
+vim.wo.spell = true
 
 -- toggles the checkbox of the list item on the current line; a list item without one gets an empty box
 vim.keymap.set('n', '<C-Space>', function()

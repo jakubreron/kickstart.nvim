@@ -21,7 +21,7 @@ vim.api.nvim_create_autocmd({ 'BufReadPre' }, {
 })
 
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'markdown', 'text' },
+  pattern = 'text',
   command = 'setlocal spell',
 })
 
