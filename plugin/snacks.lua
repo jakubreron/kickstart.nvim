@@ -16,7 +16,7 @@ require('snacks').setup {
       history_bonus = true,
     },
     sources = {
-      -- the files picker opened after choosing a project, the top-level hidden does not reach it
+      -- the top-level hidden does not reach the files picker
       files = { hidden = true },
       -- the default dev folders are ~/dev and ~/projects, so only projects with recent files showed up
       -- the folders come from profile.paths, and work/link/<project> is 4 levels below PROJECTS_DIR
@@ -24,6 +24,13 @@ require('snacks').setup {
         dev = { vim.env.PROJECTS_DIR, vim.env.DOTFILES_DIR },
         max_depth = 4,
         projects = bookmarks,
+        -- the default confirm loads a session or opens the files picker; the project folder opens in oil instead
+        confirm = function(picker, item)
+          picker:close()
+          if not item then return end
+          vim.cmd.tcd(vim.fn.fnameescape(item.file))
+          require('oil').open(item.file)
+        end,
         -- the projects picker binds <c-w> to tcd, which hides the "delete word" of the input
         win = { input = { keys = { ['<c-w>'] = { '<c-s-w>', mode = { 'i' }, expr = true, desc = 'delete word' } } } },
       },
